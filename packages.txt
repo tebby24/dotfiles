@@ -32,7 +32,6 @@ reflector
 ripgrep
 rofi
 terminus-font
-thunar
 tmux
 ttf-terminus-nerd
 usbutils
@@ -51,7 +50,6 @@ tree
 feh
 keyd
 flatpak
-code
 anki
 tldr
 age
@@ -67,3 +65,4 @@ kanshi
 clang
 pyright
 lxtask
+docker
