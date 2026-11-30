@@ -74,6 +74,13 @@ require('autoclose').setup()
 
 require('mini.surround').setup()
 
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = { 'markdown', 'text' },
+    callback = function()
+        vim.b.minisurround_disable = true
+    end,
+})
+
 require('mini.completion').setup()
 
 -- ###
