@@ -70,16 +70,13 @@ require('fzf-lua').setup { fzf_colors = true }
 
 require('oil').setup()
 
-require('autoclose').setup()
+require('autoclose').setup({
+    options = {
+        disabled_filetypes = { "text", "markdown" },
+    },
+})
 
 require('mini.surround').setup()
-
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = { 'markdown', 'text' },
-  callback = function(args)
-    vim.b[args.buf].minisurround_disable = true
-  end,
-})
 
 require('mini.completion').setup()
 
