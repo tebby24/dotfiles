@@ -8,9 +8,8 @@ alias printpath='echo "$PATH" | tr ":" "\n"'
 alias ls='ls --color=auto --group-directories-first'
 alias ll='ls -lha --color=auto --group-directories-first'
 
-alias rip='yt-dlp -f "mp4"'
-alias ripsubs='yt-dlp --write-subs --all-subs --no-write-auto-subs --skip-download'
-alias yt-dlp-720='yt-dlp -f "bv*[height<=720]+ba/b"'
+alias yt-dlp-subs='yt-dlp -P ~/Downloads -o "%(title)s/%(title)s.%(ext)s" --write-subs --all-subs --no-write-auto-subs --skip-download'
+alias yt-dlp-small='yt-dlp -P ~/Downloads -o "%(title)s/%(title)s.%(ext)s" -f "bv*[height<=720]+ba/b"'
 
 alias hmsssh='ssh tebby24@100.102.107.100'
 alias silossh='ssh tvgonyea@silo.sice.indiana.edu'
