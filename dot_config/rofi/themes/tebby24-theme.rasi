@@ -89,6 +89,7 @@ inputbar {
 
 prompt {
     text-color: @light-gray;
-    enabled: false;
+    enabled: true;
+    font: "Terminess Nerd Font Mono 12"; /* Optional: match your entry font */
 }
 
