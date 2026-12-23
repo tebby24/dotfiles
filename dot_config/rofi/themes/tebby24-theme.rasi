@@ -93,3 +93,16 @@ prompt {
     font: "Terminess Nerd Font Mono 12"; /* Optional: match your entry font */
 }
 
+inputbar {
+    spacing:    0;
+    text-color: @white;
+    padding:    1px;
+}
+
+textbox-prompt-colon {
+    expand:     false;
+    str:        ": "; /* You can change this to " > ", " | ", etc. */
+    margin:     0px 4px 0px 0px;
+    text-color: @light-gray;
+    font:       "Terminess Nerd Font Mono 12";
+}
