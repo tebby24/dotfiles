@@ -90,7 +90,7 @@ inputbar {
 prompt {
     text-color: @light-gray;
     enabled: true;
-    font: "Terminess Nerd Font Mono 12"; /* Optional: match your entry font */
+    font: "Terminess Nerd Font Mono 12";
 }
 
 inputbar {
@@ -101,7 +101,7 @@ inputbar {
 
 textbox-prompt-colon {
     expand:     false;
-    str:        ": "; /* You can change this to " > ", " | ", etc. */
+    str:        ": "; 
     margin:     0px 4px 0px 0px;
     text-color: @light-gray;
     font:       "Terminess Nerd Font Mono 12";
