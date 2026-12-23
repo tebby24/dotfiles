@@ -94,6 +94,7 @@ prompt {
 }
 
 inputbar {
+    children:   [ prompt, textbox-prompt-colon, entry ];
     spacing:    0;
     text-color: @white;
     padding:    1px;
@@ -101,8 +102,8 @@ inputbar {
 
 textbox-prompt-colon {
     expand:     false;
-    str:        ": "; 
-    margin:     0px 4px 0px 0px;
+    str:        ": ";
     text-color: @light-gray;
     font:       "Terminess Nerd Font Mono 12";
 }
+
