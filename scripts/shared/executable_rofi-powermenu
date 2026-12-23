@@ -8,7 +8,7 @@ chosen=$(printf "logout\nswitch user\nshutdown\nreboot" | rofi -dmenu -i -p "pow
 # Confirmation function
 confirm() {
     action=$1
-    response=$(printf "no\nyes" | rofi -dmenu -i -p "Are you sure you want to $action?")
+    response=$(printf "no\nyes" | rofi -dmenu -i -p "are you sure you want to $action?")
     [ "$response" = "yes" ]
 }
 
