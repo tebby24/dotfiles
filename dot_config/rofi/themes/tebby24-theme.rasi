@@ -102,7 +102,7 @@ inputbar {
 
 textbox-prompt-colon {
     expand:     false;
-    str:        ": ";
+    str:        "";
     text-color: @light-gray;
     font:       "Terminess Nerd Font Mono 12";
 }
