@@ -71,3 +71,4 @@ blueman
 antimicrox
 opencode
 bitwarden-cli
+bitwarden
