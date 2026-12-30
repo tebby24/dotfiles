@@ -1,5 +1,6 @@
 firefox
 openbox
+pcmanfm-qt
 adobe-source-han-sans-cn-fonts
 alacritty
 chezmoi
