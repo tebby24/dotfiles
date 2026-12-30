@@ -68,3 +68,4 @@ pyright
 lxtask
 docker
 blueman
+antimicrox
