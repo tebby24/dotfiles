@@ -70,3 +70,4 @@ blueman
 antimicrox
 opencode
 scrot
+dunst
