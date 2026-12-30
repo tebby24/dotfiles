@@ -122,8 +122,6 @@ Expected files (each contains only the key, with no quotes or extra text):
 | `~/.config/secrets/google-tts-key` | `gctts` |
 | `~/.config/secrets/openrouter-tts-key` | `tts` |
 
-Optionally, `~/.config/secrets/chinese-tools.env` is referenced by `dot_config/chinese-tools/config.toml`.
-
 Create the directory and copy the files into it from Proton Drive, then restrict permissions:
 ```shell
 install -d -m 700 ~/.config/secrets
