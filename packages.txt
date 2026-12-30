@@ -72,3 +72,4 @@ antimicrox
 opencode
 scrot
 dunst
+mpv
