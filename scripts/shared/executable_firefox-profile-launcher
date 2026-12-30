@@ -3,6 +3,9 @@
 FIREFOX="/usr/bin/firefox"
 ROFI="/usr/bin/rofi"
 PROFILES_INI="$HOME/.mozilla/firefox/profiles.ini"
+if [[ ! -f "$PROFILES_INI" ]]; then
+    PROFILES_INI="${XDG_CONFIG_HOME:-$HOME/.config}/mozilla/firefox/profiles.ini"
+fi
 
 if [[ ! -f "$PROFILES_INI" ]]; then
     exit 1
