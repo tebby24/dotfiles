@@ -69,3 +69,4 @@ docker
 blueman
 antimicrox
 opencode
+scrot
