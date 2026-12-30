@@ -101,7 +101,6 @@ encryption = "age"
 [data]
 network_interface = "wlan0"
 wallpaper = "minami-ke.jpg"
-chrome_profiles = ["enterted@gmail.com", "tvgonyea@iu.edu"]
 
 [git]
 autoCommit = true

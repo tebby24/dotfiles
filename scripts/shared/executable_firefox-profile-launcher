@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+
+FIREFOX="/usr/bin/firefox"
+ROFI="/usr/bin/rofi"
+PROFILES_INI="$HOME/.mozilla/firefox/profiles.ini"
+
+if [[ ! -f "$PROFILES_INI" ]]; then
+    exit 1
+fi
+
+mapfile -t profiles < <(
+    awk -F= '
+        /^\[Profile[0-9]+\]$/ { in_profile=1; next }
+        /^\[/ { in_profile=0; next }
+        in_profile && $1 == "Name" {
+            sub(/^Name=/, "")
+            sub(/\r$/, "")
+            if ($0 != "") print
+        }
+    ' "$PROFILES_INI"
+)
+
+count=${#profiles[@]}
+
+if (( count == 0 )); then
+    exit 1
+elif (( count == 1 )); then
+    "$FIREFOX" -P "${profiles[0]}" --new-window &
+else
+    max_lines=10
+    lines=$(( count < max_lines ? count : max_lines ))
+
+    selection=$(printf "%s\n" "${profiles[@]}" | "$ROFI" -dmenu -i -p "Select Firefox Profile" -l "$lines")
+
+    if [[ -n "$selection" ]]; then
+        "$FIREFOX" -P "$selection" --new-window &
+    fi
+fi

@@ -240,10 +240,7 @@
         </keybind>
         <keybind key="W-b">
             <action name="Execute">
-                <command>
-                    {{- $script := "~/scripts/shared/chrome-profile-launcher" -}}
-                    {{- $profiles := .chrome_profiles | join " " -}}
-                    sh {{ $script }} {{ $profiles }}</command>
+                <command>~/scripts/shared/firefox-profile-launcher</command>
             </action>
         </keybind>
         <keybind key="W-e">
