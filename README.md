@@ -22,7 +22,7 @@ sudo pacman -Syu chezmoi git
 chezmoi init tebby24
 ```
 ```shell
-chezmoi apply -v --exclude=encrypted
+chezmoi apply -v --skip-secrets
 ```
 
 ### enable LightDM at boot
@@ -96,8 +96,6 @@ touch ~/.config/chezmoi/chezmoi.toml
 fill in the config using the following template
 
 ```toml
-encryption = "age"
-
 [data]
 network_interface = "wlan0"
 wallpaper = "minami-ke.jpg"
@@ -110,7 +108,14 @@ autoPush = true
 apply = true
 command = "nvim"
 
-[age]
-identity = "~/.config/chezmoi/key.txt"
-recipient = "age1hqpw2dl4k3gxjjj22nldl3vgua4dfmlej94lfqfkr8vj4n44fv5qkecz84"
+[bitwarden]
+unlock = "auto"
+```
+
+### setup bitwarden secrets
+log in to the Bitwarden CLI (provided by the `com.bitwarden.desktop` Flatpak via `scripts/shared/bw`), sync your vault, and apply secret templates:
+```shell
+bw login
+bw sync
+chezmoi apply
 ```

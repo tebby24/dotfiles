@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Flatpak's bubblewrap wrapper puts the sandboxed process in its own process
+# group, so an interactive TTY prompt inside the sandbox (e.g. `bw unlock`)
+# gets stopped by SIGTTIN under tmux/command substitution. Prompt on the host
+# and pass the password via --passwordenv so bw never reads the TTY itself.
+if [[ "${1:-}" == "unlock" ]]; then
+    shift
+    has_pw_opt=0
+    has_password_arg=0
+    for arg in "$@"; do
+        case "$arg" in
+            --passwordenv|--passwordfile|--passwordenv=*|--passwordfile=*)
+                has_pw_opt=1
+                ;;
+            --raw|--check|-h|--help|--nointeraction)
+                ;;
+            -*)
+                ;;
+            *)
+                has_password_arg=1
+                ;;
+        esac
+    done
+    if [[ $has_pw_opt -eq 0 && $has_password_arg -eq 0 ]]; then
+        if [[ -t 0 ]]; then
+            read -rsp "Master password: " BW_MASTER_PASSWORD
+            printf '\n' >&2
+        elif ! IFS= read -r BW_MASTER_PASSWORD; then
+            printf 'bw unlock: no password provided and stdin is not a tty\n' >&2
+            exit 1
+        fi
+        export BW_MASTER_PASSWORD
+        exec flatpak run --command=bw com.bitwarden.desktop unlock --passwordenv BW_MASTER_PASSWORD "$@"
+    fi
+    exec flatpak run --command=bw com.bitwarden.desktop unlock "$@"
+fi
+
+exec flatpak run --command=bw com.bitwarden.desktop "$@"
