@@ -2,17 +2,6 @@
 
 managed by [chezmoi](https://www.chezmoi.io/)
 
-includes configuration for:
-- openbox
-- zsh
-- alacritty
-- tmux
-- neovim 
-- rofi
-- fcitx5
-
-setup for use with a single monitor
-
 ## setup a new computer
 ### install relevant packages
 ```shell
@@ -31,7 +20,6 @@ API keys and other secrets are not managed by chezmoi; see [secrets](#secrets--a
 ```shell
 sudo systemctl enable lightdm
 ```
-
 
 ### setup ssh key with github
 must be performed for __each user__ on the machine
