@@ -67,3 +67,4 @@ clang
 pyright
 lxtask
 docker
+blueman
