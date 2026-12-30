@@ -25,6 +25,12 @@ sudo systemctl enable lightdm
 must be performed for __each user__ on the machine
 this is necessary to push dotfile changes to the remote repo
 
+switch to ssh remote url
+```shell
+chezmoi cd
+git remote set-url origin git@github.com:tebby24/dotfiles.git
+```
+
 generate an ssh key
 ```shell
 ssh-keygen -t ed25519 -C "enterted@gmail.com"
@@ -39,6 +45,8 @@ navigate to https://github.com/settings/ssh/new
 title the SSH key: _hostname (username)_
 
 determine your machine's hostname with `cat /etc/hostname`
+
+
 
 ### configure keyd
 enable and start keyd in systemd
