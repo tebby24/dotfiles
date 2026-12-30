@@ -29,12 +29,19 @@ mkdir -p "$CACHE_DIR"
 
 die() { printf 'tts: %s\n' "$*" >&2; exit 1; }
 
+die_key() {
+    printf 'tts: %s\n' "$1" >&2
+    printf '  Restore the key file from Proton Drive to %s, then run: chmod 600 %s\n' "$SECRET_KEY_PATH" "$SECRET_KEY_PATH" >&2
+    exit 1
+}
+
 # ---------------------------------------------------------------------------
 # 1. Read the API key
 # ---------------------------------------------------------------------------
-[ -f "$SECRET_KEY_PATH" ] || die "API key file not found at $SECRET_KEY_PATH"
+[ -f "$SECRET_KEY_PATH" ] || die_key "API key file not found at $SECRET_KEY_PATH"
+[ -r "$SECRET_KEY_PATH" ] || die_key "API key file is not readable at $SECRET_KEY_PATH"
 API_KEY=$(tr -d '[:space:]' < "$SECRET_KEY_PATH")
-[ -n "$API_KEY" ] || die "API key file at $SECRET_KEY_PATH is empty"
+[ -n "$API_KEY" ] || die_key "API key file at $SECRET_KEY_PATH is empty"
 
 # ---------------------------------------------------------------------------
 # 2. Get the text to speak (arguments, or stdin)

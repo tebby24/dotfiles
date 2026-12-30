@@ -22,8 +22,10 @@ sudo pacman -Syu chezmoi git
 chezmoi init tebby24
 ```
 ```shell
-chezmoi apply -v --skip-secrets
+chezmoi apply -v
 ```
+
+API keys and other secrets are not managed by chezmoi; see [secrets](#secrets--api-keys) below.
 
 ### enable LightDM at boot
 ```shell
@@ -107,15 +109,28 @@ autoPush = true
 [edit]
 apply = true
 command = "nvim"
-
-[bitwarden]
-unlock = "auto"
 ```
 
-### setup bitwarden secrets
-log in to the Bitwarden CLI (provided by the `com.bitwarden.desktop` Flatpak via `scripts/shared/bw`), sync your vault, and apply secret templates:
+### secrets / API keys
+`~/.config/secrets/` is **not managed by chezmoi**. It is kept out of the dotfiles repo so secrets are never committed and `chezmoi apply`/`update` never needs to unlock a password manager. Restore these files manually from Proton Drive on each machine.
+
+Expected files (each contains only the key, with no quotes or extra text):
+
+| File | Used by |
+| --- | --- |
+| `~/.config/secrets/google-ocr-key` | `scrot-ocr` |
+| `~/.config/secrets/google-tts-key` | `gctts` |
+| `~/.config/secrets/openrouter-tts-key` | `tts` |
+
+Optionally, `~/.config/secrets/chinese-tools.env` is referenced by `dot_config/chinese-tools/config.toml`.
+
+Create the directory and copy the files into it from Proton Drive, then restrict permissions:
 ```shell
-bw login
-bw sync
-chezmoi apply
+install -d -m 700 ~/.config/secrets
+# copy the key files from Proton Drive into ~/.config/secrets/
+chmod 600 ~/.config/secrets/google-ocr-key \
+           ~/.config/secrets/google-tts-key \
+           ~/.config/secrets/openrouter-tts-key
 ```
+
+The scripts print which file is missing, empty, or unreadable (and how to fix it) if a key has not been restored yet.

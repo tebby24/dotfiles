@@ -1,5 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
 KEY_FILE="$HOME/.config/secrets/google-tts-key"
-API_KEY=$(<"$KEY_FILE")
+
+if [[ ! -f "$KEY_FILE" ]]; then
+    printf 'gctts: Google TTS API key file not found: %s\n' "$KEY_FILE" >&2
+    printf '  Restore it from Proton Drive into %s, then run: chmod 600 %s\n' "$KEY_FILE" "$KEY_FILE" >&2
+    exit 1
+fi
+
+if [[ ! -r "$KEY_FILE" ]]; then
+    printf 'gctts: Google TTS API key file is not readable: %s\n' "$KEY_FILE" >&2
+    printf '  Fix its permissions with: chmod 600 %s\n' "$KEY_FILE" >&2
+    exit 1
+fi
+
+API_KEY=$(tr -d '[:space:]' < "$KEY_FILE")
+
+if [[ -z "$API_KEY" ]]; then
+    printf 'gctts: Google TTS API key file is empty: %s\n' "$KEY_FILE" >&2
+    printf '  Restore it from Proton Drive into %s, then run: chmod 600 %s\n' "$KEY_FILE" "$KEY_FILE" >&2
+    exit 1
+fi
 
 python gctts.py \
     -k "$API_KEY" \

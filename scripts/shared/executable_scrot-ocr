@@ -4,17 +4,25 @@
 KEY_FILE="$HOME/.config/secrets/google-ocr-key"
 TEMP_IMG="/tmp/ocr_shot.png"
 
+notify_error() {
+    printf 'scrot-ocr: %s\n' "$1" >&2
+    command -v notify-send >/dev/null 2>&1 && notify-send "OCR Error" "$1"
+    exit 1
+}
+
 # 0. Read API key
 if [ ! -f "$KEY_FILE" ]; then
-    notify-send "OCR Error" "Google OCR API key not found."
-    exit 1
+    notify_error "Google OCR API key file not found: $KEY_FILE. Restore it from Proton Drive into ~/.config/secrets/ and run: chmod 600 $KEY_FILE"
 fi
 
-API_KEY=$(<"$KEY_FILE")
+if [ ! -r "$KEY_FILE" ]; then
+    notify_error "Google OCR API key file is not readable: $KEY_FILE. Fix it with: chmod 600 $KEY_FILE"
+fi
+
+API_KEY=$(tr -d '[:space:]' < "$KEY_FILE")
 
 if [ -z "$API_KEY" ]; then
-    notify-send "OCR Error" "Google OCR API key is empty."
-    exit 1
+    notify_error "Google OCR API key file is empty: $KEY_FILE. Restore it from Proton Drive into ~/.config/secrets/ and run: chmod 600 $KEY_FILE"
 fi
 
 # 1. Capture selected area with scrot
@@ -53,4 +61,3 @@ fi
 
 # Cleanup
 rm "$TEMP_IMG"
-```
