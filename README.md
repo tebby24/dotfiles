@@ -118,17 +118,15 @@ Expected files (each contains only the key, with no quotes or extra text):
 
 | File | Used by |
 | --- | --- |
-| `~/.config/secrets/google-ocr-key` | `scrot-ocr` |
-| `~/.config/secrets/google-tts-key` | `gctts` |
-| `~/.config/secrets/openrouter-tts-key` | `tts` |
+| `~/.config/secrets/openrouter-key` | `scrot-ocr`, `tts` |
 
-Create the directory and copy the files into it from Proton Drive, then restrict permissions:
+Create the directory and copy the key file into it from Proton Drive, then restrict permissions:
 ```shell
 install -d -m 700 ~/.config/secrets
-# copy the key files from Proton Drive into ~/.config/secrets/
-chmod 600 ~/.config/secrets/google-ocr-key \
-           ~/.config/secrets/google-tts-key \
-           ~/.config/secrets/openrouter-tts-key
+# copy the key file from Proton Drive into ~/.config/secrets/
+chmod 600 ~/.config/secrets/openrouter-key
 ```
+
+`scrot-ocr` uses OpenRouter's vision models for OCR. Set `OCR_MODEL` to override the default (`google/gemini-3.5-flash-lite`).
 
 The scripts print which file is missing, empty, or unreadable (and how to fix it) if a key has not been restored yet.

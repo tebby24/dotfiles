@@ -19,7 +19,7 @@ set -uo pipefail
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-SECRET_KEY_PATH="${HOME}/.config/secrets/openrouter-tts-key"
+SECRET_KEY_PATH="${HOME}/.config/secrets/openrouter-key"
 CACHE_DIR="${HOME}/.cache/tts"
 MODEL="qwen/qwen-audio-3.0-tts-flash"
 VOICE="${TTS_VOICE:-loongjohn}"
