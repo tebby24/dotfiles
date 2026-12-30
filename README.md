@@ -112,7 +112,7 @@ command = "nvim"
 ```
 
 ### secrets / API keys
-`~/.config/secrets/` is **not managed by chezmoi**. It is kept out of the dotfiles repo so secrets are never committed and `chezmoi apply`/`update` never needs to unlock a password manager. Restore these files manually from Proton Drive on each machine.
+`~/.config/secrets/` is **not managed by chezmoi**. It is kept out of the dotfiles repo so secrets are never committed and `chezmoi apply`/`update` never needs to unlock a password manager. Restore these files manually from Proton Drive on each machine/user or just get new keys.
 
 Expected files (each contains only the key, with no quotes or extra text):
 
