@@ -1,3 +1,4 @@
+firefox
 openbox
 adobe-source-han-sans-cn-fonts
 alacritty
