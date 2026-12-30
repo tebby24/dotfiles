@@ -70,3 +70,4 @@ docker
 blueman
 antimicrox
 opencode
+bitwarden-cli
