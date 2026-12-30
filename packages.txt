@@ -69,3 +69,4 @@ lxtask
 docker
 blueman
 antimicrox
+opencode
