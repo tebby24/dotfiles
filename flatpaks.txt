@@ -1,3 +1,2 @@
 com.tencent.WeChat
 org.localsend.localsend_app
-com.bitwarden.desktop
