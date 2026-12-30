@@ -5,11 +5,12 @@ set -uo pipefail
 KEY_FILE="${HOME}/.config/secrets/openrouter-key"
 OCR_MODEL="${OCR_MODEL:-google/gemini-3.5-flash-lite}"
 API_URL="https://openrouter.ai/api/v1/chat/completions"
+TEMP_DIR=""
 TEMP_IMG=""
 RESPONSE_FILE=""
 
 cleanup() {
-    [ -n "$TEMP_IMG" ] && rm -f "$TEMP_IMG"
+    [ -n "$TEMP_DIR" ] && rm -rf "$TEMP_DIR"
     [ -n "$RESPONSE_FILE" ] && rm -f "$RESPONSE_FILE"
 }
 trap cleanup EXIT
@@ -36,7 +37,10 @@ if [ -z "$API_KEY" ]; then
 fi
 
 # 1. Capture selected area with scrot
-TEMP_IMG=$(mktemp /tmp/ocr_shot.XXXXXX.png) || notify_error "could not create temporary image file"
+# Create a directory, not the file itself: scrot refuses to overwrite an
+# existing file and would save to a different name while we read the empty one.
+TEMP_DIR=$(mktemp -d /tmp/ocr_shot.XXXXXX) || notify_error "could not create temporary directory"
+TEMP_IMG="$TEMP_DIR/shot.png"
 sleep 0.2 && scrot -s "$TEMP_IMG" || exit 1
 
 # 2. Base64 encode the image
