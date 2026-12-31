@@ -75,3 +75,4 @@ dunst
 mpv
 tailscale
 yt-dlp
+mousepad
