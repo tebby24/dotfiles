@@ -74,3 +74,4 @@ scrot
 dunst
 mpv
 tailscale
+yt-dlp
